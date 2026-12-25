@@ -1,0 +1,27 @@
+name: Build Zygisk Module
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch zygisk.hpp
+        run: |
+          mkdir -p jni/zygisk
+          curl -L -o jni/zygisk/zygisk.hpp https://raw.githubusercontent.com/topjohnwu/Magisk/master/native/src/zygisk/zygisk.hpp
+
+      - name: Setup Android NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build
+        run: |
+          cd jni
+          ndk-build
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: libzygisk
+          path: jni/libs/arm64-v8a/libzygisk.so
