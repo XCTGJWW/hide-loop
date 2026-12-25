@@ -1,4 +1,4 @@
-#include "zygisk/zygisk.hpp"
+#include "zygisk.hpp"
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/mount.h>
