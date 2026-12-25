@@ -5,20 +5,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Fetch zygisk.hpp
         run: |
           mkdir -p jni/zygisk
           curl -L -o jni/zygisk/zygisk.hpp https://raw.githubusercontent.com/topjohnwu/Magisk/master/native/src/zygisk/zygisk.hpp
 
-      - name: Setup Android NDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android NDK r25
+        run: |
+          wget https://dl.google.com/android/repository/android-ndk-r25b-linux.zip
+          unzip -q android-ndk-r25b-linux.zip
+          echo "NDK_PATH=$PWD/android-ndk-r25b" >> $GITHUB_ENV
 
       - name: Build
         run: |
           cd jni
-          ndk-build
+          ${{ env.NDK_PATH }}/ndk-build
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
