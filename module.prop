@@ -1,0 +1,7 @@
+id=hide_loop
+name=HideLoop
+version=v1.0
+versionCode=1
+author=BJWYF
+description=Zygisk standard module, compatible with ZygiskNext
+zygisk=true
